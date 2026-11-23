@@ -11,22 +11,32 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- HEADER -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Pengajuan Sarana dan Prasarana"
+            android:text="Buat Pengajuan"
             android:textColor="#163A70"
             android:textSize="23sp"
             android:textStyle="bold" />
 
         <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Lengkapi formulir peminjaman sarana dan prasarana kampus."
+            android:textColor="#64748B"
+            android:textSize="14sp" />
+
+        <TextView
             android:id="@+id/tvStep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Langkah 1 dari 4"
+            android:layout_marginTop="20dp"
+            android:text="Langkah 1 dari 3"
             android:textColor="#2563EB"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <ProgressBar
             android:id="@+id/progressWizard"
@@ -34,165 +44,287 @@
             android:layout_width="match_parent"
             android:layout_height="8dp"
             android:layout_marginTop="8dp"
-            android:max="4"
+            android:max="3"
             android:progress="1"
             android:progressTint="#2563EB" />
 
+        <!-- STEP 1: PILIH JENIS -->
         <LinearLayout
             android:id="@+id/step1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1. Pilih kategori aset"
+                android:text="1. Pilih Jenis Peminjaman"
                 android:textColor="#163A70"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spinnerKategori"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="#2563EB" />
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Nama barang / ruangan / fasilitas"
-                android:textColor="#334155"
-                android:textStyle="bold" />
+                android:layout_marginTop="8dp"
+                android:text="Apa yang ingin kamu pinjam?"
+                android:textColor="#64748B"
+                android:textSize="14sp" />
 
-            <EditText
-                android:id="@+id/etNamaAset"
+            <RadioGroup
+                android:id="@+id/radioGroupJenis"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:hint="Contoh: Proyektor Epson"
-                android:inputType="textCapSentences"
-                android:minHeight="52dp"
-                android:padding="12dp"
-                android:backgroundTint="#2563EB" />
+                android:layout_marginTop="18dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbBarang"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_white"
+                    android:buttonTint="#2563EB"
+                    android:padding="18dp"
+                    android:text="📦  Peminjaman Barang"
+                    android:textColor="#163A70"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <RadioButton
+                    android:id="@+id/rbRuangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_white"
+                    android:buttonTint="#2563EB"
+                    android:padding="18dp"
+                    android:text="🏢  Peminjaman Ruangan"
+                    android:textColor="#163A70"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </RadioGroup>
 
         </LinearLayout>
 
+        <!-- STEP 2: FORMULIR -->
         <LinearLayout
             android:id="@+id/step2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="2. Jadwal dan keperluan"
+                android:text="2. Lengkapi Data Peminjaman"
                 android:textColor="#163A70"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnTanggal"
+            <!-- FORM BARANG -->
+            <LinearLayout
+                android:id="@+id/formBarang"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Pilih tanggal peminjaman" />
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <Button
-                android:id="@+id/btnJamMulai"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Pilih Barang"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerBarang"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#2563EB" />
+
+                <TextView
+                    android:id="@+id/tvInfoBarang"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_white"
+                    android:padding="16dp"
+                    android:text="Informasi barang akan ditampilkan di sini."
+                    android:textColor="#475569"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Tanggal Peminjaman"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnTanggal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Pilih tanggal peminjaman" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Tanggal Kembali"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnTanggalKembali"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Pilih tanggal kembali" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Keperluan Peminjaman"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etTujuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:gravity="top"
+                    android:hint="Jelaskan keperluan peminjaman barang"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:padding="12dp" />
+
+            </LinearLayout>
+
+            <!-- FORM RUANGAN -->
+            <LinearLayout
+                android:id="@+id/formRuangan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Pilih jam mulai" />
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <Button
-                android:id="@+id/btnJamSelesai"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Pilih jam selesai" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Pilih Ruangan"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Tujuan peminjaman"
-                android:textColor="#334155"
-                android:textStyle="bold" />
+                <Spinner
+                    android:id="@+id/spinnerRuangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="#2563EB" />
 
-            <EditText
-                android:id="@+id/etTujuan"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_marginTop="6dp"
-                android:gravity="top"
-                android:hint="Jelaskan keperluan peminjaman"
-                android:inputType="textCapSentences|textMultiLine"
-                android:padding="12dp"
-                android:backgroundTint="#2563EB" />
+                <TextView
+                    android:id="@+id/tvInfoRuangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_white"
+                    android:padding="16dp"
+                    android:text="Informasi ruangan akan ditampilkan di sini."
+                    android:textColor="#475569"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Tanggal Peminjaman"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnTanggalRuangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Pilih tanggal peminjaman" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Jam Mulai"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnJamMulai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Pilih jam mulai" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Jam Selesai"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnJamSelesai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Pilih jam selesai" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Keperluan Peminjaman"
+                    android:textColor="#334155"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etKeperluanRuangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_white"
+                    android:gravity="top"
+                    android:hint="Jelaskan keperluan penggunaan ruangan"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:padding="12dp" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
+        <!-- STEP 3: KONFIRMASI -->
         <LinearLayout
             android:id="@+id/step3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="3. Dokumen pendukung"
-                android:textColor="#163A70"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Dokumen bersifat opsional. Pilih foto atau PDF jika diperlukan."
-                android:textColor="#64748B"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnPilihDokumen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="Pilih foto atau PDF" />
-
-            <TextView
-                android:id="@+id/tvNamaDokumen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Belum ada dokumen dipilih"
-                android:textColor="#475569"
-                android:textSize="14sp" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/step4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="4. Periksa pengajuan"
+                android:text="3. Konfirmasi Pengajuan"
                 android:textColor="#163A70"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -202,7 +334,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="#FFFFFF"
+                android:background="@drawable/bg_card_white"
                 android:padding="16dp"
                 android:textColor="#334155"
                 android:textSize="15sp" />
@@ -211,12 +343,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Pastikan data sudah benar sebelum dikirim."
+                android:text="Pastikan seluruh data peminjaman sudah benar sebelum dikirim."
                 android:textColor="#64748B"
                 android:textSize="14sp" />
 
         </LinearLayout>
 
+        <!-- TOMBOL NAVIGASI -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -229,7 +362,7 @@
                 android:layout_height="52dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:text="Kembali" />
+                android:text="Batal" />
 
             <Button
                 android:id="@+id/btnLanjut"
@@ -242,4 +375,5 @@
         </LinearLayout>
 
     </LinearLayout>
+
 </ScrollView>

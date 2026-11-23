@@ -19,7 +19,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Dekorasi lingkaran -->
+    <!-- DEKORASI LINGKARAN -->
     <View
         android:id="@+id/decorCircle"
         android:layout_width="190dp"
@@ -66,11 +66,11 @@
         android:layout_marginStart="35dp"
         android:layout_marginTop="6dp"
         android:layout_marginEnd="35dp"
+        android:alpha="0.9"
         android:gravity="center"
         android:text="Sistem Layanan Sarana dan Prasarana Kampus PCR"
         android:textColor="@color/sigap_white"
         android:textSize="13sp"
-        android:alpha="0.9"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvWelcome" />
@@ -112,30 +112,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="Masukkan username dan password untuk melanjutkan."
+                android:text="Masukkan nomor handphone dan password untuk melanjutkan."
                 android:textColor="@color/sigap_gray"
                 android:textSize="13sp" />
 
-            <!-- USERNAME -->
+            <!-- NOMOR HANDPHONE -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/inputUsername"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:hint="Username"
+                android:hint="Nomor Handphone"
                 app:boxCornerRadiusBottomEnd="14dp"
                 app:boxCornerRadiusBottomStart="14dp"
                 app:boxCornerRadiusTopEnd="14dp"
                 app:boxCornerRadiusTopStart="14dp"
                 app:boxStrokeColor="@color/sigap_blue"
-                app:startIconDrawable="@android:drawable/ic_menu_myplaces">
+                app:startIconDrawable="@android:drawable/ic_menu_call">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etUsername"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text"
+                    android:inputType="phone"
                     android:maxLines="1" />
 
             </com.google.android.material.textfield.TextInputLayout>
@@ -148,12 +148,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:hint="Password"
-                app:endIconMode="password_toggle"
                 app:boxCornerRadiusBottomEnd="14dp"
                 app:boxCornerRadiusBottomStart="14dp"
                 app:boxCornerRadiusTopEnd="14dp"
                 app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sigap_blue">
+                app:boxStrokeColor="@color/sigap_blue"
+                app:endIconMode="password_toggle">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
@@ -161,18 +161,6 @@
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
                     android:maxLines="1" />
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRegister"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="8dp"
-                    android:text="Belum punya akun? Registrasi"
-                    android:textAllCaps="false"
-                    android:textColor="@color/sigap_blue"
-                    app:backgroundTint="@color/sigap_white"
-                    app:cornerRadius="14dp"
-                    app:strokeColor="@color/sigap_blue"
-                    app:strokeWidth="1dp" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -187,6 +175,20 @@
                 android:textStyle="bold"
                 app:backgroundTint="@color/sigap_blue"
                 app:cornerRadius="14dp" />
+
+            <!-- REGISTER BUTTON -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:text="Belum punya akun? Registrasi"
+                android:textAllCaps="false"
+                android:textColor="@color/sigap_blue"
+                app:backgroundTint="@color/sigap_white"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/sigap_blue"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 

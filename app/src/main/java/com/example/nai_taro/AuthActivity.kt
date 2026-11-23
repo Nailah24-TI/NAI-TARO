@@ -3,9 +3,13 @@ package com.example.nai_taro
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.example.nai_taro.databinding.ActivityAuthBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.providers.builtin.Email
+import kotlinx.coroutines.launch
 
 class AuthActivity : AppCompatActivity() {
 
@@ -17,61 +21,112 @@ class AuthActivity : AppCompatActivity() {
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val preferences = getSharedPreferences(
-            "SIGAP_PREF",
-            MODE_PRIVATE
-        )
-
+        // Tombol menuju halaman Register
         binding.btnRegister.setOnClickListener {
             startActivity(
                 Intent(this, RegisterActivity::class.java)
             )
         }
 
+        // Tombol Login
         binding.btnLogin.setOnClickListener {
-            val username = binding.etUsername.text
-                .toString().trim()
+            loginAkun()
+        }
+    }
 
-            val password = binding.etPassword.text
-                .toString().trim()
+    private fun loginAkun() {
 
-            val savedUsername = preferences.getString(
-                "username", ""
-            ) ?: ""
+        val nomorInput = binding.etUsername.text.toString().trim()
+        val password = binding.etPassword.text.toString()
 
-            val savedPassword = preferences.getString(
-                "password", ""
-            ) ?: ""
+        // Validasi input
+        if (nomorInput.isEmpty() || password.isEmpty()) {
+            tampilkanPesan(
+                "Login Gagal",
+                "Nomor HP dan password wajib diisi."
+            )
+            return
+        }
 
-            val loginDefault =
-                username.isNotEmpty() &&
-                        password.isNotEmpty() &&
-                        username == password
+        // Normalisasi nomor HP
+        val nomorHp = when {
+            nomorInput.startsWith("08") ->
+                "62" + nomorInput.substring(1)
 
-            val loginRegistered =
-                username.isNotEmpty() &&
-                        password.isNotEmpty() &&
-                        username == savedUsername &&
-                        password == savedPassword
+            nomorInput.startsWith("+62") ->
+                nomorInput.substring(1)
 
-            if (loginDefault || loginRegistered) {
-                preferences.edit()
+            nomorInput.startsWith("62") ->
+                nomorInput
+
+            else -> ""
+        }
+
+        if (
+            nomorHp.isEmpty() ||
+            nomorHp.length < 10 ||
+            !nomorHp.all { it.isDigit() }
+        ) {
+            tampilkanPesan(
+                "Nomor HP Tidak Valid",
+                "Gunakan nomor HP Indonesia, misalnya 08123456789."
+            )
+            return
+        }
+
+        // Membuat email internal yang sama dengan Register
+        val emailInternal = "$nomorHp@sigap.example.com"
+
+        binding.btnLogin.isEnabled = false
+
+        lifecycleScope.launch {
+            try {
+
+                // Login menggunakan Supabase Email Auth
+                SupabaseClient.client.auth.signInWith(Email) {
+                    email = emailInternal
+                    this.password = password
+                }
+
+                // Simpan status login, bukan password
+                getSharedPreferences(
+                    "SIGAP_PREF",
+                    MODE_PRIVATE
+                ).edit()
                     .putBoolean("isLogin", true)
                     .apply()
 
+                // Masuk ke halaman utama
                 startActivity(
-                    Intent(this, MainActivity::class.java)
-                )
-                finish()
-            } else {
-                androidx.appcompat.app.AlertDialog.Builder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage(
-                        "Username atau password salah. Silakan coba lagi."
+                    Intent(
+                        this@AuthActivity,
+                        MainActivity::class.java
                     )
-                    .setPositiveButton("OK", null)
-                    .show()
+                )
+
+                finish()
+
+            } catch (e: Exception) {
+
+                tampilkanPesan(
+                    "Login Gagal",
+                    e.message ?: "Nomor HP atau password salah."
+                )
+
+            } finally {
+                binding.btnLogin.isEnabled = true
             }
         }
+    }
+
+    private fun tampilkanPesan(
+        judul: String,
+        pesan: String
+    ) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(judul)
+            .setMessage(pesan)
+            .setPositiveButton("OK", null)
+            .show()
     }
 }
