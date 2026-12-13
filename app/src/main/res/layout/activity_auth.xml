@@ -1,197 +1,219 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sigap_light"
+    android:background="@color/sigap_bg"
+    android:fillViewport="true"
     tools:context=".AuthActivity">
 
-    <!-- HEADER BIRU -->
-    <View
-        android:id="@+id/headerBackground"
-        android:layout_width="0dp"
-        android:layout_height="280dp"
-        android:background="@color/sigap_blue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- DEKORASI LINGKARAN -->
-    <View
-        android:id="@+id/decorCircle"
-        android:layout_width="190dp"
-        android:layout_height="190dp"
-        android:alpha="0.08"
-        android:background="@drawable/bg_circle_white"
-        android:translationX="80dp"
-        android:translationY="-70dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- LOGO -->
-    <ImageView
-        android:id="@+id/imgLogoSigap"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_marginTop="38dp"
-        android:contentDescription="@string/sigap_logo_description"
-        android:scaleType="centerInside"
-        android:src="@drawable/logo_sigap"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- JUDUL -->
-    <TextView
-        android:id="@+id/tvWelcome"
-        android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Selamat Datang"
-        android:textColor="@color/sigap_white"
-        android:textSize="23sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgLogoSigap" />
+        android:paddingBottom="28dp">
 
-    <!-- SUBTITLE -->
-    <TextView
-        android:id="@+id/tvLoginSubtitle"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="35dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginEnd="35dp"
-        android:alpha="0.9"
-        android:gravity="center"
-        android:text="Sistem Layanan Sarana dan Prasarana Kampus PCR"
-        android:textColor="@color/sigap_white"
-        android:textSize="13sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvWelcome" />
+        <!-- HEADER BIRU -->
+        <View
+            android:id="@+id/headerBackground"
+            android:layout_width="0dp"
+            android:layout_height="250dp"
+            android:background="@color/sigap_blue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- LOGIN CARD -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardLogin"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="30dp"
-        app:cardBackgroundColor="@color/sigap_white"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/headerBackground">
+        <!-- DEKORASI LINGKARAN -->
+        <View
+            android:id="@+id/decorCircle"
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:alpha="0.08"
+            android:background="@drawable/bg_circle_white"
+            android:translationX="80dp"
+            android:translationY="-70dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- LOGO -->
+        <ImageView
+            android:id="@+id/imgLogoSigap"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="34dp"
+            android:contentDescription="@string/sigap_logo_description"
+            android:scaleType="centerInside"
+            android:src="@drawable/logo_sigap"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- JUDUL -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:layout_marginTop="8dp"
+            android:text="@string/welcome"
+            android:textColor="@color/sigap_white"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgLogoSigap" />
 
-            <!-- TITLE LOGIN -->
-            <TextView
-                android:id="@+id/tvLoginTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Login"
-                android:textColor="@color/sigap_blue_dark"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+        <!-- SUBTITLE -->
+        <TextView
+            android:id="@+id/tvLoginSubtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="32dp"
+            android:alpha="0.9"
+            android:gravity="center"
+            android:text="@string/sigap_subtitle"
+            android:textColor="@color/sigap_white"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvWelcome" />
 
-            <TextView
-                android:id="@+id/tvLoginDescription"
+        <!-- LOGIN CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardLogin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            app:cardBackgroundColor="@color/sigap_surface"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="6dp"
+            app:strokeColor="@color/sigap_stroke"
+            app:strokeWidth="1dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvLoginSubtitle">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Masukkan nomor handphone dan password untuk melanjutkan."
-                android:textColor="@color/sigap_gray"
-                android:textSize="13sp" />
+                android:orientation="vertical"
+                android:padding="22dp">
 
-            <!-- NOMOR HANDPHONE -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/inputUsername"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:hint="Nomor Handphone"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sigap_blue"
-                app:startIconDrawable="@android:drawable/ic_menu_call">
+                <TextView
+                    android:id="@+id/tvLoginTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Login SIGAP"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etUsername"
+                <TextView
+                    android:id="@+id/tvLoginDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="phone"
-                    android:maxLines="1" />
+                    android:layout_marginTop="4dp"
+                    android:text="Masuk menggunakan nomor HP terdaftar atau akun SSO SIAKAD kampus."
+                    android:textColor="@color/sigap_text_secondary"
+                    android:textSize="13sp" />
 
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- PASSWORD -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/inputPassword"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:hint="Password"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sigap_blue"
-                app:endIconMode="password_toggle">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
+                <!-- NOMOR HANDPHONE -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputUsername"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:maxLines="1" />
+                    android:layout_marginTop="18dp"
+                    android:hint="Nomor Handphone (08...)"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:boxStrokeColor="@color/sigap_blue"
+                    app:startIconDrawable="@android:drawable/ic_menu_call">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etUsername"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="phone"
+                        android:maxLines="1" />
 
-            <!-- LOGIN BUTTON -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLogin"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_marginTop="22dp"
-                android:text="LOGIN"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/sigap_blue"
-                app:cornerRadius="14dp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- REGISTER BUTTON -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRegister"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
-                android:text="Belum punya akun? Registrasi"
-                android:textAllCaps="false"
-                android:textColor="@color/sigap_blue"
-                app:backgroundTint="@color/sigap_white"
-                app:cornerRadius="14dp"
-                app:strokeColor="@color/sigap_blue"
-                app:strokeWidth="1dp" />
+                <!-- PASSWORD -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/inputPassword"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Password"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:boxStrokeColor="@color/sigap_blue"
+                    app:endIconMode="password_toggle">
 
-        </LinearLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:maxLines="1" />
 
-    </androidx.cardview.widget.CardView>
+                </com.google.android.material.textfield.TextInputLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- LOGIN BUTTON -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/login"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/sigap_blue"
+                    app:cornerRadius="14dp" />
+
+                <!-- SSO SIAKAD BUTTON -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSsoSiakad"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/sso_siakad_login"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sigap_white"
+                    android:textStyle="bold"
+                    app:backgroundTint="#0F4391"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_profil"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/sigap_white" />
+
+                <!-- REGISTER BUTTON -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegister"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Belum punya akun? Registrasi"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sigap_blue"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/sigap_blue" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

@@ -8,33 +8,80 @@
         <item name="cornerSize">50%</item>
     </style>
 
-
     <string name="sigap_title">SIGAP</string>
-
-    <string name="sigap_subtitle">
-        SISTEM LAYANAN SARANA DAN PRASARANA KAMPUS PCR
-    </string>
-
-    <string name="sigap_tagline">
-        Cepat, Tepat, Terpercaya, Terintegrasi
-    </string>
-
+    <string name="sigap_subtitle">SISTEM LAYANAN SARANA DAN PRASARANA KAMPUS PCR</string>
+    <string name="sigap_tagline">Cepat, Tepat, Terpercaya, Terintegrasi</string>
     <string name="sigap_logo_description">Logo SIGAP</string>
 
     <string name="login">LOGIN</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="welcome">Selamat Datang di SIGAP</string>
-    <string name="sarpras">Sarana dan Prasarana</string>
+    <string name="sarpras">Sarana dan Prasarana PCR</string>
+    <string name="login_description">Masuk untuk mengakses layanan SIGAP.</string>
+    <string name="login_subtitle">Kelola sarana dan prasarana kampus dengan mudah.</string>
 
-    <string name="login_description">
-    Masuk untuk mengakses layanan SIGAP.
-</string>
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_pengajuan">Pengajuan</string>
+    <string name="nav_riwayat">Riwayat</string>
+    <string name="nav_notifikasi">Notifikasi</string>
+    <string name="nav_profil">Profil</string>
 
-    <string name="login_subtitle">
-    Kelola sarana dan prasarana kampus dengan mudah.
-</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Menu & Actions -->
+    <string name="menu_search">Cari Aset</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="menu_developer">Profil Developer &amp; Komponen</string>
+    <string name="menu_logout">Keluar</string>
+
+    <!-- Categories -->
+    <string name="cat_all">Semua</string>
+    <string name="cat_barang">Barang</string>
+    <string name="cat_ruangan">Ruangan</string>
+    <string name="cat_lab">Lab</string>
+    <string name="cat_asrama">Asrama</string>
+    <string name="cat_lapangan">Lapangan Olahraga</string>
+
+    <!-- Home -->
+    <string name="home_services_title">Kategori Layanan Sarpras</string>
+    <string name="home_services_subtitle">Pilih dari 5 kategori aset kampus atau akses fitur cepat.</string>
+    <string name="home_quick_actions">Akses Cepat</string>
+    <string name="home_calendar_title">Kalender Ketersediaan Real-Time</string>
+    <string name="home_calendar_subtitle">Cek jadwal terbooking untuk mencegah bentrok.</string>
+    <string name="btn_report_condition">Lapor Kondisi</string>
+    <string name="btn_live_chat">Tanya Admin</string>
+    <string name="btn_scan_qr">Scan QR</string>
+    <string name="btn_staff_dashboard">Dashboard Petugas</string>
+    <string name="btn_predictive_analytics">Analitik Prediktif</string>
+    <string name="btn_website_pcr">Portal Kampus PCR</string>
+
+    <!-- Statuses -->
+    <string name="status_all">Semua</string>
+    <string name="status_waiting">Menunggu</string>
+    <string name="status_approved">Disetujui</string>
+    <string name="status_rejected">Ditolak</string>
+    <string name="status_borrowed">Dipinjam</string>
+    <string name="status_returned">Dikembalikan</string>
+
+    <!-- Offline & Sync -->
+    <string name="offline_banner">Mode Offline — Perubahan disimpan lokal &amp; akan disinkronkan otomatis</string>
+    <string name="online_synced">Terhubung &amp; Tersinkronisasi dengan Supabase</string>
+    <string name="sync_now">Sinkronkan Sekarang</string>
+
+    <!-- Settings & Profile -->
+    <string name="profile_title">Profil Pengguna</string>
+    <string name="profile_edit">Edit Data Diri</string>
+    <string name="profile_dark_mode">Mode Gelap (Dark Mode)</string>
+    <string name="profile_language">Bahasa Aplikasi (ID / EN)</string>
+    <string name="profile_offline_sync">Sinkronisasi Offline</string>
+    <string name="profile_sso_status">Status Akun SIAKAD</string>
+    <string name="sso_siakad_login">Masuk dengan SSO SIAKAD PCR</string>
+
+    <!-- Widget -->
+    <string name="widget_title">Peminjaman Aktif Saya</string>
+    <string name="widget_empty">Belum ada peminjaman aktif</string>
+    <string name="widget_refresh">Segarkan</string>
+
+    <string name="hello_blank_fragment">SIGAP PCR</string>
 
 </resources>

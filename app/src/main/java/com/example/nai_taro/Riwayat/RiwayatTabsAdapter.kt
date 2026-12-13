@@ -1,4 +1,3 @@
-
 package com.example.nai_taro.Riwayat
 
 import androidx.fragment.app.Fragment
@@ -12,6 +11,7 @@ class RiwayatTabsAdapter(
         "Semua",
         "Menunggu",
         "Disetujui",
+        "Ditolak",
         "Dipinjam",
         "Dikembalikan"
     )
@@ -19,8 +19,6 @@ class RiwayatTabsAdapter(
     override fun getItemCount(): Int = daftarStatus.size
 
     override fun createFragment(position: Int): Fragment {
-        return RiwayatTabFragment.newInstance(
-            daftarStatus[position]
-        )
+        return RiwayatTabFragment.newInstance(daftarStatus[position])
     }
 }

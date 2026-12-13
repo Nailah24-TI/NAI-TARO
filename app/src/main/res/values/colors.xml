@@ -17,5 +17,20 @@
     <color name="sigap_gray">#667085</color>
     <color name="sigap_light">#F5F8FC</color>
 
+    <!-- Semantic DayNight Tokens -->
+    <color name="sigap_bg">#F4F7FC</color>
+    <color name="sigap_surface">#FFFFFF</color>
+    <color name="sigap_surface_variant">#EAF2FF</color>
+    <color name="sigap_text_primary">#0F4391</color>
+    <color name="sigap_text_body">#1E293B</color>
+    <color name="sigap_text_secondary">#64748B</color>
+    <color name="sigap_stroke">#E2EAF5</color>
+    <color name="sigap_nav_bg">#FFFFFF</color>
+    <color name="sigap_success">#15803D</color>
+    <color name="sigap_success_bg">#DCFCE7</color>
+    <color name="sigap_warning">#B45309</color>
+    <color name="sigap_warning_bg">#FEF3C7</color>
+    <color name="sigap_danger">#B91C1C</color>
+    <color name="sigap_danger_bg">#FEE2E2</color>
 
 </resources>

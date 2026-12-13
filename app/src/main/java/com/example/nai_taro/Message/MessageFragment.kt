@@ -1,4 +1,3 @@
-
 package com.example.nai_taro.Message
 
 import android.content.Intent
@@ -13,17 +12,17 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.example.nai_taro.BarangService
+import com.example.nai_taro.DetailPeminjamanActivity
 import com.example.nai_taro.PengajuanBarangActivity
-import com.example.nai_taro.PengajuanRuanganSaya
-import com.example.nai_taro.PengajuanSaya
 import com.example.nai_taro.R
-import com.example.nai_taro.RuanganService
 import com.example.nai_taro.SupabaseClient
+import com.example.nai_taro.core.PengajuanAset
+import com.example.nai_taro.core.SessionManager
+import com.example.nai_taro.core.SigapApiClient
+import com.example.nai_taro.core.SigapLocalDb
 import com.example.nai_taro.databinding.FragmentMessageBinding
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.launch
 
@@ -32,26 +31,12 @@ class MessageFragment : Fragment() {
     private var _binding: FragmentMessageBinding? = null
     private val binding get() = _binding!!
 
-    private data class ItemPengajuan(
-        val id: String,
-        val jenis: String,
-        val judul: String,
-        val detail: String,
-        val status: String
-    )
-
-    private var daftarPengajuan: List<ItemPengajuan> = emptyList()
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentMessageBinding.inflate(
-            inflater,
-            container,
-            false
-        )
+        _binding = FragmentMessageBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -59,12 +44,7 @@ class MessageFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnTambahPengajuan.setOnClickListener {
-            startActivity(
-                Intent(
-                    requireContext(),
-                    PengajuanBarangActivity::class.java
-                )
-            )
+            startActivity(Intent(requireContext(), PengajuanBarangActivity::class.java))
         }
     }
 
@@ -76,151 +56,42 @@ class MessageFragment : Fragment() {
         binding.containerPengajuanKosong.visibility = View.GONE
 
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val userId = SupabaseClient.client.auth
-                    .currentUserOrNull()?.id
+            val userId = SessionManager.getUserId(requireContext())
+            val semua = SigapApiClient.fetchSemuaPengajuan(requireContext(), userId)
+            val aktif = semua.filter { masihAktif(it.status) }
 
-                if (userId.isNullOrEmpty()) {
-                    tampilkanKosong("Silakan login terlebih dahulu.")
-                    return@launch
-                }
+            if (_binding == null) return@launch
+            binding.progressPengajuan.visibility = View.GONE
 
-                val hasil = mutableListOf<ItemPengajuan>()
-
-                // Ambil pengajuan barang
-                val pengajuanBarang = SupabaseClient.client
-                    .from("pengajuan_peminjaman")
-                    .select {
-                        filter {
-                            eq("user_id", userId)
-                        }
-                    }
-                    .decodeList<PengajuanSaya>()
-
-                val semuaBarang = BarangService.getSemuaBarang()
-
-                pengajuanBarang
-                    .filter { masihAktif(it.status) }
-                    .forEach { pengajuan ->
-
-                        val barang = semuaBarang.find {
-                            it.id == pengajuan.barangId
-                        }
-
-                        hasil.add(
-                            ItemPengajuan(
-                                id = pengajuan.id,
-                                jenis = "Barang",
-                                judul = barang?.namaBarang
-                                    ?: "Barang tidak ditemukan",
-                                detail = """
-                                    📦 Peminjaman Barang
-
-                                    Tanggal pinjam: ${pengajuan.tanggalPengajuan}
-                                    Tanggal kembali: ${pengajuan.tanggalKembali}
-                                    Keperluan: ${pengajuan.keperluan}
-                                """.trimIndent(),
-                                status = pengajuan.status
-                            )
-                        )
-                    }
-
-                // Ambil pengajuan ruangan
-                val pengajuanRuangan = SupabaseClient.client
-                    .from("pengajuan_ruangan")
-                    .select {
-                        filter {
-                            eq("user_id", userId)
-                        }
-                    }
-                    .decodeList<PengajuanRuanganSaya>()
-
-                val semuaRuangan = RuanganService.getSemuaRuangan()
-
-                pengajuanRuangan
-                    .filter { masihAktif(it.status) }
-                    .forEach { pengajuan ->
-
-                        val ruangan = semuaRuangan.find {
-                            it.id == pengajuan.ruanganId
-                        }
-
-                        hasil.add(
-                            ItemPengajuan(
-                                id = pengajuan.id,
-                                jenis = "Ruangan",
-                                judul = ruangan?.namaRuangan
-                                    ?: "Ruangan tidak ditemukan",
-                                detail = """
-                                    🏢 Peminjaman Ruangan
-
-                                    Tanggal: ${pengajuan.tanggalPeminjaman}
-                                    Jam: ${pengajuan.jamMulai} - ${pengajuan.jamSelesai}
-                                    Keperluan: ${pengajuan.keperluan}
-                                """.trimIndent(),
-                                status = pengajuan.status
-                            )
-                        )
-                    }
-
-                daftarPengajuan = hasil
-
-                binding.progressPengajuan.visibility = View.GONE
-
-                if (hasil.isEmpty()) {
-                    tampilkanKosong("Kamu belum memiliki pengajuan aktif.")
-                } else {
-                    tampilkanDaftar(hasil, userId)
-                }
-
-            } catch (e: Exception) {
-                tampilkanKosong("Gagal memuat pengajuan: ${e.message}")
-                if (isAdded) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Gagal mengambil data pengajuan.",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+            if (aktif.isEmpty()) {
+                tampilkanKosong("Kamu belum memiliki pengajuan aktif.")
+            } else {
+                tampilkanDaftar(aktif, userId)
             }
         }
     }
 
     private fun masihAktif(status: String): Boolean {
         return status.trim().lowercase() !in listOf(
-            "selesai",
-            "dikembalikan",
-            "ditolak",
-            "dibatalkan",
-            "cancelled",
-            "completed"
+            "selesai", "dikembalikan", "ditolak", "dibatalkan", "cancelled", "completed"
         )
     }
 
-    private fun tampilkanDaftar(
-        daftar: List<ItemPengajuan>,
-        userId: String
-    ) {
+    private fun tampilkanDaftar(daftar: List<PengajuanAset>, userId: String) {
         val container = binding.containerDaftarPengajuan
         container.removeAllViews()
 
         daftar.forEach { item ->
             val card = MaterialCardView(requireContext()).apply {
-                radius = 16f
-                cardElevation = 2f
-                setCardBackgroundColor(
-                    ContextCompat.getColor(
-                        requireContext(),
-                        android.R.color.white
-                    )
-                )
-                useCompatPadding = true
+                radius = dp(16).toFloat()
+                cardElevation = dp(2).toFloat()
+                setCardBackgroundColor(ContextCompat.getColor(requireContext(), R.color.sigap_surface))
+                strokeWidth = dp(1)
+                strokeColor = ContextCompat.getColor(requireContext(), R.color.sigap_stroke)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    bottomMargin = dp(12)
-                }
+                ).apply { bottomMargin = dp(12) }
             }
 
             val content = LinearLayout(requireContext()).apply {
@@ -229,94 +100,90 @@ class MessageFragment : Fragment() {
             }
 
             val title = TextView(requireContext()).apply {
-                text = item.judul
-                textSize = 17f
-                setTextColor(0xFF172B4D.toInt())
+                text = "[${item.kategori}] ${item.namaAset}"
+                textSize = 16f
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.sigap_text_primary))
                 setTypeface(null, android.graphics.Typeface.BOLD)
             }
 
             val status = TextView(requireContext()).apply {
-                text = "Status: ${item.status}"
+                val syncTag = if (item.isSynced) "" else "  • (Offline Queue)"
+                text = "Status: ${item.status}$syncTag"
                 textSize = 13f
-                setPadding(0, dp(8), 0, dp(8))
+                setPadding(0, dp(6), 0, dp(6))
                 setTextColor(
                     if (item.status.equals("Menunggu", true))
-                        0xFFB7791F.toInt()
+                        ContextCompat.getColor(requireContext(), R.color.sigap_warning)
                     else
-                        0xFF246BCE.toInt()
+                        ContextCompat.getColor(requireContext(), R.color.sigap_blue)
                 )
             }
 
             val detail = TextView(requireContext()).apply {
-                text = item.detail
+                text = """
+                    Tanggal: ${item.tanggalMulai} s.d. ${item.tanggalSelesai}
+                    Jam: ${item.jamMulai} - ${item.jamSelesai}
+                    Keperluan: ${item.keperluan}
+                """.trimIndent()
                 textSize = 13f
-                setTextColor(0xFF718096.toInt())
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.sigap_text_secondary))
             }
 
             content.addView(title)
             content.addView(status)
             content.addView(detail)
 
-            // Tombol hanya tersedia untuk status Menunggu
-            if (item.status.equals("Menunggu", ignoreCase = true)) {
+            val buttonContainer = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, dp(12), 0, 0)
+            }
 
-                val buttonContainer = LinearLayout(requireContext()).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    setPadding(0, dp(14), 0, 0)
+            val btnDetail = MaterialButton(requireContext()).apply {
+                text = "Detail / QR"
+                isAllCaps = false
+                layoutParams = LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginEnd = dp(4) }
+                setOnClickListener {
+                    startActivity(
+                        Intent(requireContext(), DetailPeminjamanActivity::class.java)
+                            .putExtra(DetailPeminjamanActivity.EXTRA_SUBMISSION_ID, item.id)
+                    )
                 }
+            }
+            buttonContainer.addView(btnDetail)
 
-                val btnEdit = MaterialButton(
-                    requireContext()
-                ).apply {
+            if (item.status.equals("Menunggu", ignoreCase = true)) {
+                val btnEdit = MaterialButton(requireContext()).apply {
                     text = "Edit"
                     isAllCaps = false
-                    setIconResource(R.drawable.ic_edit)
-                    layoutParams = LinearLayout.LayoutParams(
-                        0,
-                        dp(46),
-                        1f
-                    ).apply {
-                        marginEnd = dp(6)
+                    layoutParams = LinearLayout.LayoutParams(0, dp(44), 1f).apply {
+                        marginStart = dp(4)
+                        marginEnd = dp(4)
                     }
-
                     setOnClickListener {
-                        val intent = Intent(
-                            requireContext(),
-                            PengajuanBarangActivity::class.java
-                        ).apply {
-                            putExtra("pengajuan_id", item.id)
-                            putExtra("jenis_peminjaman", item.jenis)
-                        }
-                        startActivity(intent)
+                        startActivity(
+                            Intent(requireContext(), PengajuanBarangActivity::class.java).apply {
+                                putExtra("pengajuan_id", item.id)
+                                putExtra("jenis_peminjaman", item.kategori)
+                                putExtra("aset_id", item.asetId)
+                            }
+                        )
                     }
                 }
 
-                val btnHapus = MaterialButton(
-                    requireContext()
-                ).apply {
+                val btnHapus = MaterialButton(requireContext()).apply {
                     text = "Hapus"
                     isAllCaps = false
-                    setIconResource(R.drawable.ic_delete)
                     setBackgroundColor(0xFFDC2626.toInt())
                     setTextColor(android.graphics.Color.WHITE)
-                    layoutParams = LinearLayout.LayoutParams(
-                        0,
-                        dp(46),
-                        1f
-                    ).apply {
-                        marginStart = dp(6)
-                    }
-
-                    setOnClickListener {
-                        konfirmasiHapus(item, userId)
-                    }
+                    layoutParams = LinearLayout.LayoutParams(0, dp(44), 1f).apply { marginStart = dp(4) }
+                    setOnClickListener { konfirmasiHapus(item, userId) }
                 }
 
                 buttonContainer.addView(btnEdit)
                 buttonContainer.addView(btnHapus)
-                content.addView(buttonContainer)
             }
 
+            content.addView(buttonContainer)
             card.addView(content)
             container.addView(card)
         }
@@ -326,80 +193,44 @@ class MessageFragment : Fragment() {
         container.visibility = View.VISIBLE
     }
 
-    private fun konfirmasiHapus(
-        item: ItemPengajuan,
-        userId: String
-    ) {
+    private fun konfirmasiHapus(item: PengajuanAset, userId: String) {
         AlertDialog.Builder(requireContext())
             .setTitle("Hapus Pengajuan?")
-            .setMessage(
-                "Apakah kamu yakin ingin menghapus pengajuan ${item.judul}?"
-            )
+            .setMessage("Apakah kamu yakin ingin menghapus pengajuan ${item.namaAset}?")
             .setNegativeButton("Batal", null)
-            .setPositiveButton("Ya, Hapus") { _, _ ->
-                hapusPengajuan(item, userId)
-            }
+            .setPositiveButton("Ya, Hapus") { _, _ -> hapusPengajuan(item, userId) }
             .show()
     }
 
-    private fun hapusPengajuan(
-        item: ItemPengajuan,
-        userId: String
-    ) {
+    private fun hapusPengajuan(item: PengajuanAset, userId: String) {
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val namaTabel = if (item.jenis == "Barang") {
-                    "pengajuan_peminjaman"
-                } else {
-                    "pengajuan_ruangan"
-                }
-
-                SupabaseClient.client
-                    .from(namaTabel)
-                    .delete {
-                        filter {
-                            eq("id", item.id)
-                            eq("user_id", userId)
-                            eq("status", "Menunggu")
-                        }
+            runCatching {
+                SupabaseClient.client.from("pengajuan_aset").delete {
+                    filter {
+                        eq("id", item.id)
+                        eq("user_id", userId)
                     }
-
-                Toast.makeText(
-                    requireContext(),
-                    "Pengajuan berhasil dihapus.",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                loadPengajuan()
-
-            } catch (e: Exception) {
-                Toast.makeText(
-                    requireContext(),
-                    "Gagal menghapus pengajuan: ${e.message}",
-                    Toast.LENGTH_LONG
-                ).show()
+                }
             }
+            SigapLocalDb.getInstance(requireContext()).deleteBookingLocal(requireContext(), item.id)
+            Toast.makeText(requireContext(), "Pengajuan berhasil dihapus.", Toast.LENGTH_SHORT).show()
+            loadPengajuan()
         }
     }
 
     private fun tampilkanKosong(pesan: String) {
         if (_binding == null) return
-
         binding.progressPengajuan.visibility = View.GONE
         binding.containerDaftarPengajuan.visibility = View.GONE
         binding.containerPengajuanKosong.visibility = View.VISIBLE
         binding.tvPengajuanKosong.text = pesan
     }
 
-    private fun dp(value: Int): Int {
-        return (value * resources.displayMetrics.density).toInt()
-    }
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onResume() {
         super.onResume()
-        if (_binding != null) {
-            loadPengajuan()
-        }
+        if (_binding != null) loadPengajuan()
     }
 
     override fun onDestroyView() {

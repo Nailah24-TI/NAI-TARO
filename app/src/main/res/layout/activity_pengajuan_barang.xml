@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB"
+    android:background="@color/sigap_bg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,30 +12,29 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- HEADER -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Buat Pengajuan"
-            android:textColor="#163A70"
-            android:textSize="23sp"
+            android:text="Wizard Pengajuan Peminjaman"
+            android:textColor="@color/sigap_text_primary"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="Lengkapi formulir peminjaman sarana dan prasarana kampus."
-            android:textColor="#64748B"
-            android:textSize="14sp" />
+            android:layout_marginTop="4dp"
+            android:text="5 Kategori Aset Kampus PCR dengan deteksi bentrok jadwal real-time."
+            android:textColor="@color/sigap_text_secondary"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/tvStep"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:text="Langkah 1 dari 3"
-            android:textColor="#2563EB"
+            android:textColor="@color/sigap_blue"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -43,272 +43,286 @@
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="8dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:max="3"
             android:progress="1"
-            android:progressTint="#2563EB" />
+            android:progressTint="@color/sigap_blue" />
 
-        <!-- STEP 1: PILIH JENIS -->
+        <!-- STEP 1: PILIH 5 KATEGORI -->
         <LinearLayout
             android:id="@+id/step1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="22dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1. Pilih Jenis Peminjaman"
-                android:textColor="#163A70"
+                android:text="1. Pilih Kategori Aset"
+                android:textColor="@color/sigap_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Apa yang ingin kamu pinjam?"
-                android:textColor="#64748B"
-                android:textSize="14sp" />
 
             <RadioGroup
                 android:id="@+id/radioGroupJenis"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="14dp"
                 android:orientation="vertical">
 
                 <RadioButton
                     android:id="@+id/rbBarang"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_card_white"
-                    android:buttonTint="#2563EB"
-                    android:padding="18dp"
-                    android:text="📦  Peminjaman Barang"
-                    android:textColor="#163A70"
-                    android:textSize="16sp"
+                    android:background="@color/sigap_surface"
+                    android:buttonTint="@color/sigap_blue"
+                    android:padding="14dp"
+                    android:text="📦  Barang &amp; Peralatan"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
                 <RadioButton
                     android:id="@+id/rbRuangan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_white"
-                    android:buttonTint="#2563EB"
-                    android:padding="18dp"
-                    android:text="🏢  Peminjaman Ruangan"
-                    android:textColor="#163A70"
-                    android:textSize="16sp"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/sigap_surface"
+                    android:buttonTint="@color/sigap_blue"
+                    android:padding="14dp"
+                    android:text="🏢  Ruangan &amp; Auditorium"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <RadioButton
+                    android:id="@+id/rbLab"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/sigap_surface"
+                    android:buttonTint="@color/sigap_blue"
+                    android:padding="14dp"
+                    android:text="🔬  Laboratorium (Lab)"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <RadioButton
+                    android:id="@+id/rbAsrama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/sigap_surface"
+                    android:buttonTint="@color/sigap_blue"
+                    android:padding="14dp"
+                    android:text="🛏️  Asrama Mahasiswa"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <RadioButton
+                    android:id="@+id/rbLapangan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@color/sigap_surface"
+                    android:buttonTint="@color/sigap_blue"
+                    android:padding="14dp"
+                    android:text="⚽  Lapangan Olahraga"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
             </RadioGroup>
-
         </LinearLayout>
 
-        <!-- STEP 2: FORMULIR -->
+        <!-- STEP 2: FORMULIR & CEK BENTROK -->
         <LinearLayout
             android:id="@+id/step2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="22dp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="2. Lengkapi Data Peminjaman"
-                android:textColor="#163A70"
+                android:text="2. Pilih Aset &amp; Jadwal"
+                android:textColor="@color/sigap_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- FORM BARANG -->
-            <LinearLayout
-                android:id="@+id/formBarang"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
+                android:layout_marginTop="14dp"
+                android:text="Pilih Aset"
+                android:textColor="@color/sigap_text_body"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerAset"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@color/sigap_surface" />
+
+            <TextView
+                android:id="@+id/tvInfoAset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@color/sigap_surface"
+                android:padding="14dp"
+                android:text="Informasi aset akan ditampilkan di sini."
+                android:textColor="@color/sigap_text_body"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvSlotTerbooking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@color/sigap_surface_variant"
+                android:padding="12dp"
+                android:text="Jadwal terbooking aset ini akan tampil di sini."
+                android:textColor="@color/sigap_text_primary"
+                android:textSize="12sp" />
+
+            <!-- TANGGAL MULAI & SELESAI -->
+            <TextView
+                android:id="@+id/lblTanggalMulai"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Tanggal Peminjaman"
+                android:textColor="@color/sigap_text_body"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTanggalMulai"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:text="Pilih tanggal mulai"
+                android:textAllCaps="false" />
+
+            <LinearLayout
+                android:id="@+id/groupTanggalKembali"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Pilih Barang"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <Spinner
-                    android:id="@+id/spinnerBarang"
-                    android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:layout_marginTop="8dp"
-                    android:backgroundTint="#2563EB" />
-
-                <TextView
-                    android:id="@+id/tvInfoBarang"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_white"
-                    android:padding="16dp"
-                    android:text="Informasi barang akan ditampilkan di sini."
-                    android:textColor="#475569"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Tanggal Peminjaman"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnTanggal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Pilih tanggal peminjaman" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
                     android:text="Tanggal Kembali"
-                    android:textColor="#334155"
+                    android:textColor="@color/sigap_text_body"
                     android:textStyle="bold" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTanggalKembali"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Pilih tanggal kembali" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Keperluan Peminjaman"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/etTujuan"
-                    android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_card_white"
-                    android:gravity="top"
-                    android:hint="Jelaskan keperluan peminjaman barang"
-                    android:inputType="textCapSentences|textMultiLine"
-                    android:padding="12dp" />
-
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:text="Pilih tanggal kembali"
+                    android:textAllCaps="false" />
             </LinearLayout>
 
-            <!-- FORM RUANGAN -->
             <LinearLayout
-                android:id="@+id/formRuangan"
+                android:id="@+id/groupJam"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Pilih Ruangan"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <Spinner
-                    android:id="@+id/spinnerRuangan"
-                    android:layout_width="match_parent"
-                    android:layout_height="55dp"
-                    android:layout_marginTop="8dp"
-                    android:backgroundTint="#2563EB" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Jam Mulai"
+                        android:textColor="@color/sigap_text_body"
+                        android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvInfoRuangan"
-                    android:layout_width="match_parent"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnJamMulai"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:text="08:00"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_white"
-                    android:padding="16dp"
-                    android:text="Informasi ruangan akan ditampilkan di sini."
-                    android:textColor="#475569"
-                    android:textSize="14sp" />
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Tanggal Peminjaman"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Jam Selesai"
+                        android:textColor="@color/sigap_text_body"
+                        android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btnTanggalRuangan"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Pilih tanggal peminjaman" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Jam Mulai"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnJamMulai"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Pilih jam mulai" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Jam Selesai"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnJamSelesai"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Pilih jam selesai" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Keperluan Peminjaman"
-                    android:textColor="#334155"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/etKeperluanRuangan"
-                    android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_card_white"
-                    android:gravity="top"
-                    android:hint="Jelaskan keperluan penggunaan ruangan"
-                    android:inputType="textCapSentences|textMultiLine"
-                    android:padding="12dp" />
-
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnJamSelesai"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:text="10:00"
+                        android:textAllCaps="false" />
+                </LinearLayout>
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvBentrokWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@color/sigap_danger_bg"
+                android:padding="12dp"
+                android:textColor="@color/sigap_danger"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Keperluan Peminjaman"
+                android:textColor="@color/sigap_text_body"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etTujuan"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginTop="6dp"
+                android:background="@color/sigap_surface"
+                android:gravity="top"
+                android:hint="Jelaskan keperluan peminjaman sarana/prasarana"
+                android:inputType="textCapSentences|textMultiLine"
+                android:padding="12dp"
+                android:textColor="@color/sigap_text_body"
+                android:textColorHint="@color/sigap_text_secondary" />
 
         </LinearLayout>
 
@@ -317,15 +331,15 @@
             android:id="@+id/step3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="22dp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="3. Konfirmasi Pengajuan"
-                android:textColor="#163A70"
+                android:text="3. Konfirmasi &amp; Kirim"
+                android:textColor="@color/sigap_text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -333,44 +347,47 @@
                 android:id="@+id/tvRingkasan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card_white"
+                android:layout_marginTop="14dp"
+                android:background="@color/sigap_surface"
                 android:padding="16dp"
-                android:textColor="#334155"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Pastikan seluruh data peminjaman sudah benar sebelum dikirim."
-                android:textColor="#64748B"
+                android:textColor="@color/sigap_text_body"
                 android:textSize="14sp" />
 
+            <TextView
+                android:id="@+id/tvModeKoneksiWizard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/sigap_text_secondary"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <!-- TOMBOL NAVIGASI -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="24dp"
             android:orientation="horizontal">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnKembali"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:text="Batal" />
+                android:text="Batal"
+                android:textAllCaps="false" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLanjut"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:text="Lanjut" />
+                android:text="Lanjut"
+                android:textAllCaps="false"
+                app:backgroundTint="@color/sigap_blue" />
 
         </LinearLayout>
 

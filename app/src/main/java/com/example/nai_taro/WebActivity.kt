@@ -19,18 +19,16 @@ class WebActivity : AppCompatActivity() {
         binding = ActivityWebBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Toolbar Back
-        binding.toolbar.setNavigationOnClickListener {
-            finish()
-        }
+        val targetUrl = intent.getStringExtra("url") ?: "https://pcr.ac.id"
+
+        binding.toolbar.setNavigationOnClickListener { finish() }
 
         supportActionBar?.apply {
-            title = "Website Resmi PCR"
+            title = if (targetUrl.contains("siakad", true)) "Portal SIAKAD PCR" else "Website Resmi PCR"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
         }
 
-        // Pengaturan WebView
         binding.webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -41,20 +39,14 @@ class WebActivity : AppCompatActivity() {
             loadWithOverviewMode = true
         }
 
-        // Tetap di dalam aplikasi
         binding.webView.webViewClient = WebViewClient()
         binding.webView.webChromeClient = WebChromeClient()
+        binding.webView.loadUrl(targetUrl)
 
-        // Tes website
-        binding.webView.loadUrl("https://pcr.ac.id")
-
-        // Tombol Back Android
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
-
                 override fun handleOnBackPressed() {
-
                     if (binding.webView.canGoBack()) {
                         binding.webView.goBack()
                     } else {

@@ -3,31 +3,33 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sigap_light"
+    android:background="@color/sigap_bg"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="20dp"
+        android:paddingBottom="96dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Profil Saya"
-            android:textColor="@color/sigap_blue_dark"
+            android:text="@string/profile_title"
+            android:textColor="@color/sigap_text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
 
+        <!-- KARTU IDENTITAS -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@color/sigap_white"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="@color/sigap_surface"
             app:cardCornerRadius="18dp"
             app:cardElevation="2dp"
-            app:strokeColor="#E3EAF5"
+            app:strokeColor="@color/sigap_stroke"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -35,55 +37,84 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="20dp">
 
                 <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
                     android:background="@drawable/bg_icon_circle"
+                    android:contentDescription="Foto profil"
                     android:padding="18dp"
                     android:src="@drawable/ic_profil"
-                    android:contentDescription="Foto profil"
                     app:tint="@color/sigap_blue" />
 
                 <TextView
+                    android:id="@+id/tvProfilNama"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="Nailah"
-                    android:textColor="@color/sigap_blue_dark"
-                    android:textSize="21sp"
+                    android:text="Mahasiswa PCR"
+                    android:textColor="@color/sigap_text_primary"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:id="@+id/tvProfilRole"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
+                    android:background="@color/sigap_surface_variant"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="Peminjam"
+                    android:textColor="@color/sigap_blue"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvProfilProdi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:gravity="center"
-                    android:text="Mahasiswa Politeknik Caltex Riau"
-                    android:textColor="@color/sigap_gray"
+                    android:text="Politeknik Caltex Riau"
+                    android:textColor="@color/sigap_text_secondary"
                     android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEditProfil"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/profile_edit"
+                    android:textAllCaps="false"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_edit" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- INFORMASI AKUN -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:text="Informasi Akun"
-            android:textColor="@color/sigap_blue_dark"
-            android:textSize="17sp"
+            android:textColor="@color/sigap_text_primary"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/sigap_white"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/sigap_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/sigap_stroke"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -94,64 +125,234 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Nama"
-                    android:textColor="@color/sigap_gray"
+                    android:text="NIM / NIP &amp; Username"
+                    android:textColor="@color/sigap_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvProfilNimUsername"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Nailah"
-                    android:textColor="@color/sigap_blue_dark"
-                    android:textSize="15sp" />
+                    android:layout_marginTop="2dp"
+                    android:text="-"
+                    android:textColor="@color/sigap_text_body"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="14dp"
-                    android:background="#E3EAF5" />
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/sigap_stroke" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Institusi"
-                    android:textColor="@color/sigap_gray"
+                    android:text="Email &amp; No. HP"
+                    android:textColor="@color/sigap_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvProfilKontak"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Politeknik Caltex Riau"
-                    android:textColor="@color/sigap_blue_dark"
-                    android:textSize="15sp" />
+                    android:layout_marginTop="2dp"
+                    android:text="-"
+                    android:textColor="@color/sigap_text_body"
+                    android:textSize="14sp" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="14dp"
-                    android:background="#E3EAF5" />
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/sigap_stroke" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Aplikasi"
-                    android:textColor="@color/sigap_gray"
+                    android:text="@string/profile_sso_status"
+                    android:textColor="@color/sigap_text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvProfilSso"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="SIGAP - Sistem Layanan Sarana dan Prasarana"
-                    android:textColor="@color/sigap_blue_dark"
-                    android:textSize="15sp" />
+                    android:layout_marginTop="2dp"
+                    android:text="Belum terhubung"
+                    android:textColor="@color/sigap_blue"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- PREFERENSI TAMPILAN & BAHASA -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Preferensi Aplikasi"
+            android:textColor="@color/sigap_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="@color/sigap_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/sigap_stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/profile_dark_mode"
+                        android:textColor="@color/sigap_text_body"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchDarkMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/sigap_stroke" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_language"
+                    android:textColor="@color/sigap_text_body"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLangId"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="🇮🇩 Indonesia"
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLangEn"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="🇬🇧 English"
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/sigap_stroke" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_offline_sync"
+                    android:textColor="@color/sigap_text_body"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSyncStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Status jaringan &amp; antrean offline"
+                    android:textColor="@color/sigap_text_secondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSyncNow"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/sync_now"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@color/sigap_blue"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- AKSES PETUGAS & DOKUMENTASI -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenStaffDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:text="@string/btn_staff_dashboard"
+            android:textAllCaps="false"
+            app:backgroundTint="#0F4391"
+            app:cornerRadius="14dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenPredictive"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/btn_predictive_analytics"
+            android:textAllCaps="false"
+            app:cornerRadius="14dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenSsoLink"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/sso_siakad_login"
+            android:textAllCaps="false"
+            app:cornerRadius="14dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogoutProfil"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:text="@string/menu_logout"
+            android:textAllCaps="false"
+            app:backgroundTint="#DC2626"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
 </ScrollView>

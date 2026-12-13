@@ -1,14 +1,17 @@
-
 package com.example.nai_taro
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.nai_taro.core.SessionManager
+import com.example.nai_taro.core.SigapApiClient
+import com.example.nai_taro.core.UserProfile
 import com.example.nai_taro.databinding.ActivityAuthBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.postgrest.from
 import kotlinx.coroutines.launch
 
 class AuthActivity : AppCompatActivity() {
@@ -21,52 +24,36 @@ class AuthActivity : AppCompatActivity() {
         binding = ActivityAuthBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Tombol menuju halaman Register
         binding.btnRegister.setOnClickListener {
-            startActivity(
-                Intent(this, RegisterActivity::class.java)
-            )
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
 
-        // Tombol Login
+        binding.btnSsoSiakad.setOnClickListener {
+            startActivity(Intent(this, SsoSiakadActivity::class.java))
+        }
+
         binding.btnLogin.setOnClickListener {
             loginAkun()
         }
     }
 
     private fun loginAkun() {
-
         val nomorInput = binding.etUsername.text.toString().trim()
         val password = binding.etPassword.text.toString()
 
-        // Validasi input
         if (nomorInput.isEmpty() || password.isEmpty()) {
-            tampilkanPesan(
-                "Login Gagal",
-                "Nomor HP dan password wajib diisi."
-            )
+            tampilkanPesan("Login Gagal", "Nomor HP dan password wajib diisi.")
             return
         }
 
-        // Normalisasi nomor HP
         val nomorHp = when {
-            nomorInput.startsWith("08") ->
-                "62" + nomorInput.substring(1)
-
-            nomorInput.startsWith("+62") ->
-                nomorInput.substring(1)
-
-            nomorInput.startsWith("62") ->
-                nomorInput
-
+            nomorInput.startsWith("08") -> "62" + nomorInput.substring(1)
+            nomorInput.startsWith("+62") -> nomorInput.substring(1)
+            nomorInput.startsWith("62") -> nomorInput
             else -> ""
         }
 
-        if (
-            nomorHp.isEmpty() ||
-            nomorHp.length < 10 ||
-            !nomorHp.all { it.isDigit() }
-        ) {
+        if (nomorHp.isEmpty() || nomorHp.length < 10 || !nomorHp.all { it.isDigit() }) {
             tampilkanPesan(
                 "Nomor HP Tidak Valid",
                 "Gunakan nomor HP Indonesia, misalnya 08123456789."
@@ -74,55 +61,52 @@ class AuthActivity : AppCompatActivity() {
             return
         }
 
-        // Membuat email internal yang sama dengan Register
         val emailInternal = "$nomorHp@sigap.example.com"
-
         binding.btnLogin.isEnabled = false
 
         lifecycleScope.launch {
             try {
-
-                // Login menggunakan Supabase Email Auth
                 SupabaseClient.client.auth.signInWith(Email) {
                     email = emailInternal
                     this.password = password
                 }
 
-                // Simpan status login, bukan password
-                getSharedPreferences(
-                    "SIGAP_PREF",
-                    MODE_PRIVATE
-                ).edit()
-                    .putBoolean("isLogin", true)
-                    .apply()
+                val user = SupabaseClient.client.auth.currentUserOrNull()
+                val userId = user?.id ?: nomorHp
 
-                // Masuk ke halaman utama
-                startActivity(
-                    Intent(
-                        this@AuthActivity,
-                        MainActivity::class.java
-                    )
+                val profile = runCatching {
+                    SupabaseClient.client
+                        .from("users")
+                        .select { filter { eq("id", userId) } }
+                        .decodeSingleOrNull<UserProfile>()
+                }.getOrNull()
+
+                SessionManager.saveSession(
+                    context = this@AuthActivity,
+                    userId = userId,
+                    nama = profile?.nama ?: "Pengguna SIGAP",
+                    username = profile?.username ?: nomorHp,
+                    noHp = profile?.noHp ?: nomorHp,
+                    email = profile?.email ?: emailInternal,
+                    role = profile?.role ?: SessionManager.ROLE_PEMINJAM,
+                    nimNip = profile?.nimNip ?: "",
+                    prodiUnit = profile?.prodiUnit ?: "Politeknik Caltex Riau",
+                    ssoSiakadId = profile?.ssoSiakadId ?: ""
                 )
 
+                runCatching { SigapApiClient.registerFcmToken(this@AuthActivity, userId) }
+
+                startActivity(Intent(this@AuthActivity, MainActivity::class.java))
                 finish()
-
             } catch (e: Exception) {
-
-                tampilkanPesan(
-                    "Login Gagal",
-                    e.message ?: "Nomor HP atau password salah."
-                )
-
+                tampilkanPesan("Login Gagal", e.message ?: "Nomor HP atau password salah.")
             } finally {
                 binding.btnLogin.isEnabled = true
             }
         }
     }
 
-    private fun tampilkanPesan(
-        judul: String,
-        pesan: String
-    ) {
+    private fun tampilkanPesan(judul: String, pesan: String) {
         MaterialAlertDialogBuilder(this)
             .setTitle(judul)
             .setMessage(pesan)

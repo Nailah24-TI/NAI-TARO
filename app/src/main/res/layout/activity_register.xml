@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/sigap_light"
+    android:background="@color/sigap_bg"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -15,32 +14,47 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- JUDUL -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="12dp"
             android:text="Registrasi Akun"
-            android:textColor="@color/sigap_blue_dark"
-            android:textSize="28sp"
+            android:textColor="@color/sigap_text_primary"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
-        <!-- SUBTITLE -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Lengkapi data berikut untuk membuat akun SIGAP."
-            android:textColor="@color/sigap_gray"
+            android:layout_marginTop="6dp"
+            android:text="Lengkapi data diri &amp; role pengguna untuk membuat akun SIGAP."
+            android:textColor="@color/sigap_text_secondary"
             android:textSize="14sp" />
+
+        <!-- ROLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Role Pengguna"
+            android:textColor="@color/sigap_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerRoleRegister"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card_white" />
 
         <!-- NAMA LENGKAP -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="14dp"
             android:hint="Nama Lengkap"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -53,16 +67,36 @@
                 android:layout_height="wrap_content"
                 android:inputType="textPersonName|textCapWords"
                 android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- NIM / NIP -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="NIM / NIP"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxStrokeColor="@color/sigap_blue">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etNimNip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- NOMOR HANDPHONE -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:hint="No. Handphone"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -76,16 +110,15 @@
                 android:layout_height="wrap_content"
                 android:inputType="phone"
                 android:maxLines="1" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- USERNAME -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:hint="Username"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -99,16 +132,15 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:maxLines="1" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- PASSWORD -->
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:hint="Password"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -122,7 +154,6 @@
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
                 android:maxLines="1" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- TOMBOL DAFTAR -->
@@ -130,7 +161,7 @@
             android:id="@+id/btnDaftar"
             android:layout_width="match_parent"
             android:layout_height="54dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="22dp"
             android:text="Daftar Sekarang"
             android:textAllCaps="false"
             android:textSize="15sp"
@@ -141,16 +172,15 @@
         <!-- KEMBALI KE LOGIN -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnKembaliLogin"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_marginTop="8dp"
             android:text="Kembali ke Login"
             android:textAllCaps="false"
             android:textColor="@color/sigap_blue"
-            app:backgroundTint="@color/sigap_light"
             app:cornerRadius="14dp"
-            app:strokeColor="@color/sigap_blue"
-            app:strokeWidth="1dp" />
+            app:strokeColor="@color/sigap_blue" />
 
     </LinearLayout>
 

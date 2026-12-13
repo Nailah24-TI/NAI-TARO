@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:background="@color/sigap_bg"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="24dp">
+        android:paddingBottom="96dp">
 
         <!-- HEADER -->
         <LinearLayout
@@ -19,27 +19,47 @@
             android:layout_height="wrap_content"
             android:background="@color/sigap_blue"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingTop="28dp"
-            android:paddingEnd="24dp"
-            android:paddingBottom="45dp">
+            android:paddingStart="20dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="36dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvHaloUser"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Halo, Pengguna 👋"
+                    android:textColor="@color/sigap_white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRoleBadgeHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#1D4ED8"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="Peminjam"
+                    android:textColor="@color/sigap_white"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Halo, Nailah 👋"
-                android:textColor="@color/sigap_white"
-                android:textSize="25sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Selamat datang di SIGAP. Temukan layanan peminjaman kampus di sini."
+                android:layout_marginTop="6dp"
+                android:text="@string/login_subtitle"
                 android:textColor="#E2EDFF"
-                android:textSize="13sp"
-                android:lineSpacingExtra="4dp" />
+                android:textSize="13sp" />
 
         </LinearLayout>
 
@@ -47,198 +67,338 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-20dp"
+            android:layout_marginTop="-18dp"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp">
-
-            <!-- JUDUL LAYANAN -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Layanan Peminjaman"
-                android:textColor="@color/sigap_blue_dark"
-                android:textSize="19sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Pilih layanan yang ingin kamu gunakan."
-                android:textColor="@color/sigap_gray"
-                android:textSize="12sp" />
-
-            <!-- GRID 2 KOLOM -->
-            <GridLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:columnCount="2"
-                android:rowCount="1"
-                android:useDefaultMargins="false">
-
-                <!-- KARTU BARANG -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardBarang"
-                    android:layout_width="0dp"
-                    android:layout_height="155dp"
-                    android:layout_columnWeight="1"
-                    android:layout_marginEnd="7dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@color/sigap_white"
-                    app:cardCornerRadius="18dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="#E4EAF3"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="14dp">
-
-                        <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:background="#EAF2FF"
-                            android:contentDescription="Barang"
-                            android:padding="10dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_barang" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:gravity="center"
-                            android:text="Peminjaman Barang"
-                            android:textColor="@color/sigap_blue_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:gravity="center"
-                            android:text="Lihat barang tersedia"
-                            android:textColor="@color/sigap_gray"
-                            android:textSize="11sp" />
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- KARTU RUANGAN -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardRuang"
-                    android:layout_width="0dp"
-                    android:layout_height="155dp"
-                    android:layout_columnWeight="1"
-                    android:layout_marginStart="7dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@color/sigap_white"
-                    app:cardCornerRadius="18dp"
-                    app:cardElevation="2dp"
-                    app:strokeColor="#E4EAF3"
-                    app:strokeWidth="1dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:padding="14dp">
-
-                        <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:background="#EAF2FF"
-                            android:contentDescription="Ruangan"
-                            android:padding="10dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_ruang" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:gravity="center"
-                            android:text="Peminjaman Ruangan"
-                            android:textColor="@color/sigap_blue_dark"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:gravity="center"
-                            android:text="Lihat ruangan tersedia"
-                            android:textColor="@color/sigap_gray"
-                            android:textSize="11sp" />
-
-                    </LinearLayout>
-
-                </com.google.android.material.card.MaterialCardView>
-
-            </GridLayout>
-
-            <!-- KALENDER PEMINJAMAN -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Kalender Peminjaman"
-                    android:textColor="@color/sigap_blue_dark"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="JADWAL"
-                    android:textColor="#2563EB"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Pantau jadwal pengajuan berdasarkan tanggal."
-                android:textColor="@color/sigap_gray"
-                android:textSize="12sp" />
+            android:paddingHorizontal="16dp">
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardKalender"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/sigap_white"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeColor="#E4EAF3"
+                app:cardBackgroundColor="@color/sigap_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/sigap_stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="15dp">
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_services_title"
+                        android:textColor="@color/sigap_text_primary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/home_services_subtitle"
+                        android:textColor="@color/sigap_text_secondary"
+                        android:textSize="12sp" />
+
+                    <!-- 5 KATEGORI ASET -->
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:columnCount="3"
+                        android:useDefaultMargins="true">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardBarang"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_surface_variant"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:src="@drawable/ic_barang"
+                                    app:tint="@color/sigap_blue" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center"
+                                    android:text="@string/cat_barang"
+                                    android:textColor="@color/sigap_text_primary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardRuang"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_surface_variant"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:src="@drawable/ic_ruang"
+                                    app:tint="@color/sigap_blue" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center"
+                                    android:text="@string/cat_ruangan"
+                                    android:textColor="@color/sigap_text_primary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLab"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_surface_variant"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:src="@drawable/ic_lab"
+                                    app:tint="@color/sigap_blue" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center"
+                                    android:text="@string/cat_lab"
+                                    android:textColor="@color/sigap_text_primary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardAsrama"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_surface_variant"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🛏️"
+                                    android:textSize="24sp" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center"
+                                    android:text="@string/cat_asrama"
+                                    android:textColor="@color/sigap_text_primary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLapangan"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_surface_variant"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="⚽"
+                                    android:textSize="24sp" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center"
+                                    android:text="@string/cat_lapangan"
+                                    android:textColor="@color/sigap_text_primary"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardAjukanCepat"
+                            android:layout_width="0dp"
+                            android:layout_height="96dp"
+                            android:layout_columnWeight="1"
+                            app:cardBackgroundColor="@color/sigap_blue"
+                            app:cardCornerRadius="14dp"
+                            app:strokeWidth="0dp">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="8dp">
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:src="@drawable/ic_add"
+                                    app:tint="@color/sigap_white" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </GridLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- AKSI CEPAT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/home_quick_actions"
+                android:textColor="@color/sigap_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickLapor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="📸 Lapor Kondisi"
+                        android:textAllCaps="false"
+                        app:backgroundTint="@color/sigap_warning"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickChat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="💬 Tanya Admin"
+                        android:textAllCaps="false"
+                        app:backgroundTint="@color/sigap_blue"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickScanQr"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="📷 Scan QR"
+                        android:textAllCaps="false"
+                        app:backgroundTint="#0F4391"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickStaff"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="8dp"
+                        android:text="🛠️ Petugas &amp; Janitor"
+                        android:textAllCaps="false"
+                        app:backgroundTint="#15803D"
+                        app:cornerRadius="12dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuickAnalytics"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:text="📈 Analitik Kerusakan"
+                        android:textAllCaps="false"
+                        app:cornerRadius="12dp" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- KALENDER PEMINJAMAN REAL-TIME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/home_calendar_title"
+                android:textColor="@color/sigap_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/home_calendar_subtitle"
+                android:textColor="@color/sigap_text_secondary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardKalender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/sigap_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/sigap_stroke"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
 
                     <CalendarView
                         android:id="@+id/calendarPeminjaman"
@@ -251,80 +411,44 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="8dp"
-                        android:background="#E8EDF5" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="Jadwal pada tanggal terpilih"
-                        android:textColor="@color/sigap_blue_dark"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:background="@color/sigap_stroke" />
 
                     <TextView
                         android:id="@+id/tvTanggalKalender"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
+                        android:layout_marginTop="12dp"
                         android:text="Pilih tanggal pada kalender"
-                        android:textColor="#2563EB"
-                        android:textSize="12sp"
+                        android:textColor="@color/sigap_blue"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvJadwalKalender"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:background="#F4F7FC"
-                        android:padding="14dp"
-                        android:lineSpacingExtra="5dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/sigap_bg"
+                        android:lineSpacingExtra="4dp"
+                        android:padding="12dp"
                         android:text="Belum ada pengajuan pada tanggal ini."
-                        android:textColor="@color/sigap_gray"
+                        android:textColor="@color/sigap_text_body"
                         android:textSize="12sp" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- WEBSITE PCR -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- PORTAL WEBSITE PCR -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWebsite"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                app:cardBackgroundColor="@color/sigap_white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="2dp"
-                app:strokeColor="#E4EAF3"
-                app:strokeWidth="1dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnWebsite"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_margin="5dp"
-                    android:text="Kunjungi Website PCR"
-                    android:textAllCaps="false"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/sigap_blue"
-                    app:cornerRadius="14dp"
-                    app:icon="@android:drawable/ic_menu_view"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp" />
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- FOOTER -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:gravity="center"
-                android:text="SIGAP • Cepat, Tepat, Terpercaya, Terintegrasi"
-                android:textColor="#94A3B8"
-                android:textSize="10sp" />
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/btn_website_pcr"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                app:backgroundTint="@color/sigap_blue"
+                app:cornerRadius="14dp" />
 
         </LinearLayout>
 
